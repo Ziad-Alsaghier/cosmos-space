@@ -5,6 +5,7 @@ const UPCOMING_API =
 
 async function getUpcoming() {
     try {
+        setUpcomingLoading(true);
         const url = new URL(UPCOMING_API);
         url.searchParams.append("limit", LIMIT);
 
@@ -26,6 +27,8 @@ async function getUpcoming() {
     } catch (error) {
         console.error(error);
         alert("Failed to load upcoming launches.");
+    } finally {
+        setUpcomingLoading(false);
     }
 }
 
@@ -140,9 +143,23 @@ function renderFeaturedLaunch(launch) {
         getStatus(launch);
 
     const img = document.getElementById("featured-image");
+    setUpcomingLoading(true);
     img.src = getLaunchImage(launch);
 }
+function setUpcomingLoading(isLoading) {
+    const loader = document.getElementById("upcoming-loading");
+    const image = document.getElementById("featured-image");
 
+    if (!loader || !image) return;
+
+    if (isLoading) {
+        loader.classList.remove("hidden");
+        image.style.opacity = "0.3";
+    } else {
+        loader.classList.add("hidden");
+        image.style.opacity = "1";
+    }
+}
 
 
 /* =========================

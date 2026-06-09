@@ -28,6 +28,7 @@ async function fetchPlanets() {
         const planets = data?.bodies?.slice(0, 8) || [];
 
         planetsGrid.innerHTML = planets.map(createPlanetCard).join("");
+        return planets;
     } catch (err) {
         console.error(err);
 

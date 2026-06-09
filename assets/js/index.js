@@ -63,7 +63,7 @@ import { getUpcoming } from "./Apis/upcoming.js";
     /**
      * Handle Section Action
      */
-    function handleSectionAction(sectionName) {
+    async function handleSectionAction(sectionName) {
         const actions = {
             planets: fetchPlanets,
             "today-in-space": () => "today-in-space loaded",
@@ -77,9 +77,15 @@ import { getUpcoming } from "./Apis/upcoming.js";
             initializeAPOD();
         } else if (sectionName === "launches") {
             getUpcoming();
-
-
         }
+        // Get Planets Count
+        const planets = await fetchPlanets();
+        if (planets) {
+            RenderGlobalCount(planets?.length || 0);
+        }
+        console.log("New planets");
+        console.log(planets.length);
+
 
         console.log(sectionName);
 
@@ -87,6 +93,17 @@ import { getUpcoming } from "./Apis/upcoming.js";
             actions[sectionName] ||
             (() => console.log("Unknown section:", sectionName))
         )();
+    }
+
+
+    function RenderGlobalCount(count) {
+        let planetCount = document.getElementById("planets-count");
+
+        if (!planetCount) return;
+
+        planetCount.classList.remove("hidden");
+        planetCount.classList.add('text-success');
+        planetCount.textContent = count + " Planets" || 0;
     }
 
     /**
